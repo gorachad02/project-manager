@@ -1,0 +1,39 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: bugtracker
+
+  profiles:
+    default: dev
+
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:1025}
+    username: ${EMAIL_USERNAME}
+    password: ${EMAIL_PASSWORD}
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8080/realms/user-manager
+
+  output:
+    ansi:
+      enabled: ALWAYS
+
+  sql:
+    init:
+      mode: NEVER
+
+  threads:
+    virtual:
+      enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
